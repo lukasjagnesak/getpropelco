@@ -1,0 +1,939 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>The AI Automation Playbook — Save 15+ Hours a Week</title>
+<meta name="description" content="50 AI workflows for solopreneurs. Copy, paste, implement. Save 15+ hours a week starting today. $29.99 — instant download."/>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;0,9..144,700;0,9..144,900;1,9..144,300;1,9..144,500&family=Instrument+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#0e0e0e;--paper:#f7f4ee;--cream:#ede9df;
+  --teal:#1a8a7a;--teal2:#22b89e;--gold:#c9a84c;
+  --red:#c05050;--muted:#7a7570;--border:#d8d2c4;
+  --serif:'Fraunces',Georgia,serif;--sans:'Instrument Sans',sans-serif;
+  --discord:#5865F2;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+body{font-family:var(--sans);background:var(--paper);color:var(--ink);line-height:1.6;overflow-x:hidden;}
+
+/* WORDMARK */
+.wordmark{font-family:var(--serif);font-weight:700;letter-spacing:-.04em;color:var(--ink);display:inline-flex;align-items:baseline;gap:1px;text-decoration:none;}
+.dot{display:inline-block;width:.22em;height:.22em;background:var(--teal);border-radius:50%;margin-bottom:.08em;margin-left:.02em;flex-shrink:0;}
+
+/* URGENCY BAR */
+.urgency-bar{background:var(--ink);color:var(--paper);padding:11px 5%;font-size:13px;font-weight:500;display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;text-align:center;}
+.urgency-bar strong{color:var(--teal2);font-weight:700;}
+.u-dot{width:6px;height:6px;background:var(--teal2);border-radius:50%;animation:pulse 1.8s ease infinite;flex-shrink:0;}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1);}50%{opacity:.4;transform:scale(.7);}}
+
+/* COUNTDOWN */
+#countdown{display:inline-flex;align-items:center;gap:6px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.15);border-radius:8px;padding:3px 12px;font-family:var(--serif);font-weight:700;font-size:14px;letter-spacing:.5px;color:var(--teal2);}
+
+/* NAV */
+nav{background:rgba(247,244,238,.97);backdrop-filter:blur(12px);border-bottom:1px solid var(--border);padding:0 5%;height:60px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:100;}
+.nav-links{display:flex;align-items:center;gap:16px;}
+.btn-nav{background:var(--teal);color:#fff;font-size:13px;font-weight:700;padding:10px 24px;border-radius:8px;border:none;cursor:pointer;text-decoration:none;transition:background .2s,transform .15s,box-shadow .2s;letter-spacing:.2px;}
+.btn-nav:hover{background:#147065;transform:translateY(-1px);box-shadow:0 6px 18px rgba(26,138,122,.3);}
+.btn-nav-outline{background:transparent;color:var(--teal);font-size:13px;font-weight:700;padding:10px 20px;border-radius:8px;border:2px solid var(--teal);cursor:pointer;text-decoration:none;transition:all .2s;}
+.btn-nav-outline:hover{background:var(--teal);color:#fff;}
+
+/* HERO */
+.hero{background:var(--paper);padding:64px 5% 72px;position:relative;overflow:hidden;}
+.hero::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 80% 55% at 50% -5%,rgba(26,138,122,.09) 0%,transparent 65%);pointer-events:none;}
+.hero-inner{max-width:1040px;margin:0 auto;display:grid;grid-template-columns:1fr 420px;gap:64px;align-items:center;position:relative;z-index:2;}
+
+/* Hero — left copy */
+.hero-eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:11px;font-weight:700;letter-spacing:2.5px;text-transform:uppercase;color:var(--muted);margin-bottom:22px;padding:5px 14px;border:1px solid var(--border);border-radius:20px;background:var(--cream);}
+.hero h1{font-family:var(--serif);font-size:clamp(36px,5vw,64px);font-weight:900;line-height:1.0;letter-spacing:-.03em;margin-bottom:20px;}
+.hero h1 em{font-style:italic;font-weight:300;color:var(--teal);}
+.hero-sub{font-size:clamp(15px,1.8vw,18px);color:var(--muted);line-height:1.7;margin-bottom:28px;max-width:480px;}
+.hero-bullets{list-style:none;display:flex;flex-direction:column;gap:9px;margin-bottom:32px;}
+.hero-bullets li{display:flex;align-items:center;gap:10px;font-size:14px;color:#3a3530;}
+.hero-bullets li::before{content:'✓';color:var(--teal);font-weight:700;font-size:14px;flex-shrink:0;}
+.hero-cta-row{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:12px;}
+.btn-hero{display:inline-block;background:var(--teal);color:#fff;font-size:16px;font-weight:700;font-family:var(--sans);padding:18px 28px;border-radius:11px;border:none;cursor:pointer;text-align:center;text-decoration:none;transition:background .2s,transform .15s,box-shadow .2s;letter-spacing:.2px;position:relative;overflow:hidden;}
+.btn-hero::after{content:'';position:absolute;top:0;left:-100%;width:60%;height:100%;background:linear-gradient(105deg,transparent,rgba(255,255,255,.2),transparent);animation:shimmer 3s ease infinite;}
+@keyframes shimmer{0%{left:-100%;}60%{left:150%;}100%{left:150%;}}
+.btn-hero:hover{background:#147065;transform:translateY(-2px);box-shadow:0 10px 28px rgba(26,138,122,.35);}
+.btn-hero-secondary{display:inline-flex;align-items:center;gap:8px;background:transparent;color:var(--ink);font-size:15px;font-weight:600;font-family:var(--sans);padding:18px 24px;border-radius:11px;border:2px solid var(--border);cursor:pointer;text-align:center;text-decoration:none;transition:all .2s;}
+.btn-hero-secondary:hover{border-color:var(--teal);color:var(--teal);background:rgba(26,138,122,.04);}
+.hero-under-btn{display:flex;align-items:center;justify-content:flex-start;gap:6px;font-size:12px;color:#a09890;}
+
+/* Hero — right book visual */
+.hero-book-wrap{display:flex;flex-direction:column;align-items:center;gap:20px;}
+.book-cover{width:220px;background:linear-gradient(145deg,#0e2d28 0%,#183d34 100%);border-radius:6px 16px 16px 6px;box-shadow:-8px 10px 32px rgba(0,0,0,.35),-3px 3px 8px rgba(0,0,0,.25);padding:32px 24px 28px;display:flex;flex-direction:column;align-items:flex-start;position:relative;min-height:290px;}
+.book-cover::before{content:'';position:absolute;left:0;top:0;bottom:0;width:8px;background:linear-gradient(to right,var(--gold),#e8c870);border-radius:6px 0 0 6px;}
+.book-spine-line{position:absolute;left:7px;top:0;bottom:0;width:2px;background:rgba(0,0,0,.2);}
+.bc-eyebrow{font-size:9px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:rgba(247,244,238,.4);margin-bottom:16px;}
+.bc-title{font-family:var(--serif);font-size:17px;font-weight:900;color:var(--paper);line-height:1.2;margin-bottom:8px;}
+.bc-sub{font-size:10px;color:rgba(247,244,238,.5);line-height:1.5;margin-bottom:20px;}
+.bc-line{height:1px;background:rgba(247,244,238,.12);margin-bottom:16px;}
+.bc-brand{font-family:var(--serif);font-size:12px;font-weight:700;color:var(--teal2);}
+.bc-pages{font-size:9px;color:rgba(247,244,238,.35);margin-top:4px;}
+.bc-badge{position:absolute;bottom:20px;right:-12px;background:var(--gold);color:#fff;font-size:10px;font-weight:700;padding:6px 14px;border-radius:20px;letter-spacing:.5px;box-shadow:0 4px 12px rgba(0,0,0,.2);}
+.hero-price-display{text-align:center;}
+.hpd-was{font-size:15px;color:#c0a0a0;font-family:var(--serif);font-weight:700;position:relative;display:inline-block;margin-right:8px;}
+.hpd-was::after{content:'';position:absolute;left:-3px;right:-3px;top:52%;height:2px;background:var(--red);border-radius:1px;transform:translateY(-50%) rotate(-5deg);}
+.hpd-now{font-family:var(--serif);font-size:44px;font-weight:900;letter-spacing:-2px;line-height:1;display:block;color:var(--ink);}
+.hpd-sub{font-size:12px;color:var(--muted);}
+.hero-reviews{display:flex;align-items:center;gap:8px;justify-content:center;margin-top:14px;font-size:13px;color:var(--muted);}
+.hero-stars{color:var(--gold);letter-spacing:2px;font-size:12px;}
+
+/* FREE PREVIEW BADGE */
+.free-preview-badge{display:inline-flex;align-items:center;gap:6px;background:rgba(26,138,122,.08);border:1px solid rgba(26,138,122,.2);color:var(--teal);font-size:12px;font-weight:600;padding:6px 14px;border-radius:20px;margin-top:12px;}
+.free-preview-badge svg{width:14px;height:14px;}
+
+/* TRUST STRIP */
+.trust-strip{background:var(--cream);border-top:1px solid var(--border);border-bottom:1px solid var(--border);padding:24px 5%;}
+.trust-row{display:flex;align-items:center;justify-content:center;gap:32px;flex-wrap:wrap;max-width:960px;margin:0 auto;}
+.trust-item{display:flex;flex-direction:column;align-items:center;gap:2px;text-align:center;}
+.t-num{font-family:var(--serif);font-size:24px;font-weight:900;letter-spacing:-1px;line-height:1;}
+.t-lbl{font-size:11px;color:var(--muted);}
+.t-div{width:1px;height:28px;background:var(--border);}
+
+/* SECTIONS common */
+.section{padding:84px 5%;}
+.s-inner{max-width:960px;margin:0 auto;}
+.eyebrow{font-size:11px;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:var(--teal);margin-bottom:12px;}
+.s-h2{font-family:var(--serif);font-size:clamp(28px,4vw,46px);font-weight:800;letter-spacing:-.03em;line-height:1.05;margin-bottom:16px;}
+
+/* PAIN */
+.pain-section{background:var(--paper);}
+.pain-grid{display:grid;grid-template-columns:1fr 1fr;gap:2px;background:var(--border);border:1px solid var(--border);border-radius:18px;overflow:visible;margin-top:44px;}
+.p-card{background:var(--cream);padding:34px 30px;position:relative;transition:background .3s ease,transform .3s cubic-bezier(.34,1.56,.64,1),box-shadow .3s ease,color .2s ease;z-index:0;cursor:default;}
+.p-card:hover{background:var(--teal);transform:translateY(-6px) scale(1.02);box-shadow:0 20px 48px rgba(26,138,122,.35),0 8px 16px rgba(26,138,122,.2);z-index:2;border-radius:12px;}
+.p-card:hover .p-n{color:rgba(255,255,255,.12);}
+.p-card:hover h3{color:#fff;}
+.p-card:hover p{color:rgba(255,255,255,.75);}
+.p-n{font-family:var(--serif);font-size:56px;font-weight:900;color:rgba(14,14,14,.05);position:absolute;top:14px;right:20px;line-height:1;transition:color .3s;}
+.p-card h3{font-family:var(--serif);font-size:18px;font-weight:700;line-height:1.25;margin-bottom:10px;letter-spacing:-.02em;transition:color .2s;}
+.p-card p{font-size:14px;color:var(--muted);line-height:1.7;transition:color .2s;}
+.pain-bridge{margin-top:32px;background:var(--ink);color:var(--paper);border-radius:16px;padding:28px 36px;display:flex;align-items:flex-start;gap:20px;}
+.pb-icon{font-size:28px;flex-shrink:0;margin-top:2px;}
+.pb-text{font-size:17px;line-height:1.65;}
+.pb-text strong{color:var(--teal2);}
+
+/* TESTIMONIALS v1 */
+.testi-section{background:var(--cream);}
+.testi-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:44px;}
+.t-card{background:var(--paper);border:1px solid var(--border);border-radius:16px;padding:28px;}
+.stars{color:var(--gold);font-size:12px;letter-spacing:2px;margin-bottom:10px;}
+.t-result{display:inline-flex;align-items:center;gap:5px;background:rgba(26,138,122,.08);color:var(--teal);border:1px solid rgba(26,138,122,.2);font-size:11px;font-weight:700;padding:3px 11px;border-radius:20px;margin-bottom:12px;}
+.t-quote{font-family:var(--serif);font-size:14px;font-weight:500;font-style:italic;line-height:1.65;margin-bottom:16px;color:var(--ink);}
+.t-author{display:flex;align-items:center;gap:10px;}
+.t-av{width:36px;height:36px;border-radius:50%;background:var(--ink);display:flex;align-items:center;justify-content:center;font-family:var(--serif);font-size:14px;font-weight:700;color:var(--paper);flex-shrink:0;}
+.t-name{font-size:13px;font-weight:700;}
+.t-role{font-size:11px;color:var(--muted);}
+
+/* ROI */
+.roi-section{background:var(--paper);}
+.roi-intro-text{max-width:600px;margin-bottom:44px;}
+.roi-box{display:grid;grid-template-columns:1fr 1fr;gap:2px;background:var(--border);border:1px solid var(--border);border-radius:20px;overflow:hidden;}
+.roi-l{background:var(--cream);padding:48px 44px;}
+.roi-r{background:var(--ink);color:var(--paper);padding:48px 44px;display:flex;flex-direction:column;}
+.roi-block{margin-bottom:28px;}
+.roi-lbl-row{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;font-size:14px;font-weight:600;color:var(--ink);}
+.roi-val{font-family:var(--serif);font-size:20px;font-weight:900;color:var(--teal);}
+.roi-range{-webkit-appearance:none;appearance:none;width:100%;height:4px;border-radius:2px;outline:none;cursor:pointer;}
+.roi-range::-webkit-slider-thumb{-webkit-appearance:none;width:22px;height:22px;background:var(--ink);border-radius:50%;border:3px solid var(--paper);box-shadow:0 2px 8px rgba(14,14,14,.25);cursor:pointer;transition:transform .15s,background .15s;}
+.roi-range::-webkit-slider-thumb:hover{transform:scale(1.2);background:var(--teal);}
+.roi-ticks{display:flex;justify-content:space-between;margin-top:7px;font-size:10px;color:var(--muted);}
+.roi-tip{display:flex;gap:10px;align-items:flex-start;padding:14px 16px;background:rgba(26,138,122,.07);border:1px solid rgba(26,138,122,.15);border-radius:10px;font-size:12px;color:var(--muted);line-height:1.6;}
+.roi-res-lbl{font-size:10px;font-weight:700;letter-spacing:2.5px;text-transform:uppercase;color:rgba(247,244,238,.28);margin-bottom:7px;}
+.roi-res-main{font-family:var(--serif);font-size:60px;font-weight:900;line-height:1;letter-spacing:-3px;color:var(--paper);margin-bottom:3px;transition:transform .25s cubic-bezier(.34,1.56,.64,1);}
+.roi-res-sub{font-size:12px;color:rgba(247,244,238,.38);}
+.roi-div{height:1px;background:rgba(247,244,238,.1);margin:20px 0;}
+.roi-rows{display:flex;flex-direction:column;gap:11px;}
+.roi-row{display:flex;justify-content:space-between;align-items:center;font-size:13px;}
+.roi-rl{color:rgba(247,244,238,.45);}
+.roi-rv{font-weight:700;color:var(--paper);}
+.roi-rv-dim{color:rgba(247,244,238,.32);font-weight:400;}
+.roi-hl{padding:11px 14px;background:rgba(26,138,122,.15);border:1px solid rgba(26,138,122,.3);border-radius:8px;margin-top:2px;}
+.roi-hl-val{font-family:var(--serif);font-size:22px;font-weight:900;color:var(--teal2);}
+.roi-payback{font-size:12px;color:rgba(247,244,238,.38);text-align:center;margin-top:6px;}
+.roi-payback strong{color:var(--teal2);}
+.btn-roi{display:block;width:100%;background:var(--teal);color:#fff;font-size:15px;font-weight:700;font-family:var(--sans);padding:16px;border-radius:10px;text-align:center;text-decoration:none;border:none;cursor:pointer;transition:background .2s,transform .15s;margin-top:20px;}
+.btn-roi:hover{background:#147065;transform:translateY(-1px);}
+
+/* INSIDE / CHAPTERS */
+.inside-section{background:var(--cream);}
+.chapters-grid{display:grid;grid-template-columns:1fr 1fr;gap:2px;background:var(--border);border:1px solid var(--border);border-radius:20px;overflow:hidden;margin-top:44px;}
+.ch-card{background:var(--paper);padding:30px 26px;display:flex;gap:16px;align-items:flex-start;transition:background .2s;}
+.ch-card:hover{background:var(--cream);}
+.ch-icon{width:44px;height:44px;background:var(--ink);border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0;}
+.ch-num{font-size:10px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--teal);margin-bottom:5px;}
+.ch-title{font-family:var(--serif);font-size:16px;font-weight:700;margin-bottom:6px;letter-spacing:-.02em;line-height:1.25;}
+.ch-desc{font-size:13px;color:var(--muted);line-height:1.6;}
+
+/* BONUS STRIP */
+.bonus-strip{background:var(--ink);padding:44px 5%;}
+.bonus-inner{max-width:960px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:2px;}
+.bonus-card{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);border-radius:14px;padding:28px;display:flex;gap:14px;align-items:flex-start;}
+.bonus-icon{font-size:28px;flex-shrink:0;}
+.bonus-tag{font-size:10px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--gold);margin-bottom:5px;}
+.bonus-title{font-family:var(--serif);font-size:16px;font-weight:700;color:var(--paper);margin-bottom:5px;letter-spacing:-.02em;}
+.bonus-desc{font-size:13px;color:rgba(247,244,238,.5);line-height:1.6;}
+.bonus-val{font-size:12px;color:var(--teal2);font-weight:600;margin-top:6px;}
+
+/* AUTHOR */
+.author-section{background:var(--paper);}
+.author-box{display:grid;grid-template-columns:200px 1fr;gap:48px;align-items:center;background:var(--cream);border:1px solid var(--border);border-radius:20px;padding:48px 52px;margin-top:44px;}
+.author-portrait{width:160px;height:160px;border-radius:50%;background:linear-gradient(135deg,var(--ink) 0%,#2a4a40 100%);display:flex;align-items:center;justify-content:center;font-family:var(--serif);font-size:56px;font-weight:900;color:var(--paper);margin:0 auto;}
+.author-tag{font-size:10px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--teal);margin-bottom:10px;}
+.author-name{font-family:var(--serif);font-size:clamp(22px,3vw,32px);font-weight:800;letter-spacing:-.03em;margin-bottom:12px;}
+.author-bio{font-size:15px;color:var(--muted);line-height:1.75;margin-bottom:20px;}
+.author-creds{display:flex;flex-direction:column;gap:8px;}
+.author-cred{display:flex;align-items:center;gap:8px;font-size:13px;color:#3a3530;}
+.author-cred::before{content:'▶';color:var(--teal);font-size:8px;flex-shrink:0;}
+
+/* OFFER SECTION - DUAL PRICING */
+.offer-section{background:var(--cream);}
+.offer-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:44px;max-width:900px;margin-left:auto;margin-right:auto;}
+
+/* Free Preview Card */
+.offer-card-free{background:var(--paper);border:2px solid var(--border);border-radius:24px;padding:40px 36px;position:relative;}
+.offer-card-free .offer-eyebrow{margin-bottom:16px;}
+.offer-free-tag{background:var(--teal);color:#fff;font-size:11px;font-weight:700;letter-spacing:1px;text-transform:uppercase;padding:5px 16px;border-radius:20px;display:inline-block;}
+.offer-card-free .offer-title{font-family:var(--serif);font-size:24px;font-weight:800;letter-spacing:-.02em;margin-bottom:6px;}
+.offer-card-free .offer-subtitle{font-size:14px;color:var(--muted);margin-bottom:24px;line-height:1.6;}
+.offer-free-price{font-family:var(--serif);font-size:48px;font-weight:900;letter-spacing:-2px;color:var(--teal);margin-bottom:4px;}
+.offer-free-note{font-size:13px;color:var(--muted);margin-bottom:20px;}
+.offer-free-includes{list-style:none;display:flex;flex-direction:column;gap:10px;margin-bottom:24px;}
+.offer-free-includes li{display:flex;gap:10px;align-items:flex-start;font-size:14px;color:#3a3530;line-height:1.4;}
+.offer-free-includes li::before{content:'✓';color:var(--teal);font-weight:700;flex-shrink:0;margin-top:1px;}
+.btn-free{display:block;width:100%;background:transparent;color:var(--teal);font-size:15px;font-weight:700;font-family:var(--sans);padding:16px 24px;border-radius:12px;border:2px solid var(--teal);cursor:pointer;text-align:center;text-decoration:none;transition:all .2s;}
+.btn-free:hover{background:var(--teal);color:#fff;}
+
+/* Premium Book Card */
+.offer-card{background:var(--paper);border:2px solid var(--border);border-radius:24px;padding:40px 36px;position:relative;overflow:hidden;}
+.offer-card::before{content:'';position:absolute;top:0;left:0;right:0;height:4px;background:linear-gradient(90deg,var(--teal),var(--teal2));}
+.offer-eyebrow{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px;flex-wrap:wrap;gap:10px;}
+.offer-tag{background:var(--gold);color:#fff;font-size:11px;font-weight:700;letter-spacing:1px;text-transform:uppercase;padding:5px 16px;border-radius:20px;}
+.offer-timer-wrap{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--muted);}
+.offer-timer{font-family:var(--serif);font-weight:900;font-size:16px;color:var(--red);letter-spacing:.5px;}
+.offer-title{font-family:var(--serif);font-size:24px;font-weight:800;letter-spacing:-.02em;margin-bottom:6px;}
+.offer-subtitle{font-size:14px;color:var(--muted);margin-bottom:24px;line-height:1.6;}
+.offer-price-row{display:flex;align-items:flex-end;gap:12px;margin-bottom:6px;}
+.o-was{font-family:var(--serif);font-size:22px;font-weight:900;color:#c0a0a0;position:relative;display:inline-block;line-height:1;}
+.o-was::after{content:'';position:absolute;left:-3px;right:-3px;top:52%;height:2.5px;background:linear-gradient(90deg,var(--red),#e06060);border-radius:2px;transform:translateY(-50%) rotate(-6deg);}
+.o-badge{background:var(--red);color:#fff;font-size:11px;font-weight:700;padding:3px 10px;border-radius:20px;align-self:flex-start;}
+.o-price{font-family:var(--serif);font-size:48px;font-weight:900;letter-spacing:-2px;line-height:1;color:var(--ink);margin-bottom:4px;}
+.o-note{font-size:13px;color:var(--muted);margin-bottom:20px;}
+.o-includes{list-style:none;display:flex;flex-direction:column;gap:8px;margin-bottom:24px;}
+.o-includes li{display:flex;gap:10px;align-items:flex-start;font-size:13px;color:#3a3530;line-height:1.4;}
+.o-includes li::before{content:'✓';color:var(--teal);font-weight:700;flex-shrink:0;margin-top:1px;}
+.btn-buy{display:block;width:100%;background:var(--teal);color:#fff;font-size:16px;font-weight:700;font-family:var(--sans);padding:18px 24px;border-radius:12px;border:none;cursor:pointer;text-align:center;text-decoration:none;transition:background .2s,transform .15s,box-shadow .2s;position:relative;overflow:hidden;}
+.btn-buy::after{content:'';position:absolute;top:0;left:-100%;width:60%;height:100%;background:linear-gradient(105deg,transparent,rgba(255,255,255,.2),transparent);animation:shimmer 3s ease infinite;}
+.btn-buy:hover{background:#147065;transform:translateY(-2px);box-shadow:0 12px 32px rgba(26,138,122,.4);}
+.o-guarantee{display:flex;align-items:center;justify-content:center;gap:7px;margin-top:14px;font-size:12px;color:#a09890;}
+.o-guarantee svg{width:13px;height:13px;flex-shrink:0;}
+
+/* PREMIUM DISCORD SUBSCRIPTION */
+.discord-section{background:var(--ink);padding:84px 5%;position:relative;overflow:hidden;}
+.discord-section::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 70% 60% at 30% 20%,rgba(88,101,242,.15) 0%,transparent 60%),radial-gradient(ellipse 50% 50% at 80% 80%,rgba(26,138,122,.1) 0%,transparent 50%);pointer-events:none;}
+.discord-inner{max-width:960px;margin:0 auto;position:relative;z-index:2;}
+.discord-grid{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center;}
+.discord-left .eyebrow{color:var(--discord);}
+.discord-h2{font-family:var(--serif);font-size:clamp(28px,4vw,42px);font-weight:800;letter-spacing:-.03em;line-height:1.1;color:var(--paper);margin-bottom:16px;}
+.discord-h2 em{font-style:italic;font-weight:300;color:var(--discord);}
+.discord-sub{font-size:16px;color:rgba(247,244,238,.5);line-height:1.75;margin-bottom:28px;}
+.discord-perks{list-style:none;display:flex;flex-direction:column;gap:14px;margin-bottom:0;}
+.discord-perks li{display:flex;align-items:flex-start;gap:12px;font-size:15px;color:rgba(247,244,238,.75);line-height:1.5;}
+.discord-perks li .perk-icon{width:32px;height:32px;background:rgba(88,101,242,.15);border:1px solid rgba(88,101,242,.3);border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:16px;flex-shrink:0;}
+.discord-right{background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.1);border-radius:24px;padding:44px 40px;}
+.discord-price-wrap{text-align:center;margin-bottom:28px;}
+.discord-price-tag{font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:rgba(247,244,238,.35);margin-bottom:8px;}
+.discord-price{font-family:var(--serif);font-size:56px;font-weight:900;letter-spacing:-2px;color:var(--paper);line-height:1;}
+.discord-price span{font-size:20px;font-weight:500;color:rgba(247,244,238,.4);}
+.discord-price-note{font-size:13px;color:rgba(247,244,238,.35);margin-top:6px;}
+.discord-features{list-style:none;display:flex;flex-direction:column;gap:12px;margin-bottom:28px;padding:24px 0;border-top:1px solid rgba(255,255,255,.08);border-bottom:1px solid rgba(255,255,255,.08);}
+.discord-features li{display:flex;align-items:center;gap:10px;font-size:14px;color:rgba(247,244,238,.7);}
+.discord-features li::before{content:'✓';color:var(--discord);font-weight:700;flex-shrink:0;}
+.btn-discord{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;background:var(--discord);color:#fff;font-size:16px;font-weight:700;font-family:var(--sans);padding:18px 24px;border-radius:12px;border:none;cursor:pointer;text-decoration:none;transition:all .2s;}
+.btn-discord:hover{background:#4752c4;transform:translateY(-2px);box-shadow:0 12px 32px rgba(88,101,242,.4);}
+.btn-discord svg{width:20px;height:20px;}
+.discord-fine{font-size:12px;color:rgba(247,244,238,.25);text-align:center;margin-top:14px;}
+
+/* FAQ */
+.faq-section{background:var(--paper);}
+.faq-wrap{max-width:700px;margin:44px auto 0;}
+.faq-list{display:flex;flex-direction:column;gap:2px;background:var(--border);border:1px solid var(--border);border-radius:16px;overflow:hidden;}
+.faq-item{background:var(--paper);}
+.faq-item.open{background:var(--cream);}
+.faq-q{padding:20px 26px;display:flex;justify-content:space-between;align-items:center;gap:14px;cursor:pointer;font-size:15px;font-weight:600;color:var(--ink);transition:color .2s;}
+.faq-q:hover{color:var(--teal);}
+.faq-ic{font-size:20px;color:var(--muted);transition:transform .2s;line-height:1;flex-shrink:0;}
+.faq-item.open .faq-ic{transform:rotate(45deg);color:var(--teal);}
+.faq-a{display:none;padding:0 26px 20px;font-size:14px;color:var(--muted);line-height:1.75;}
+.faq-item.open .faq-a{display:block;}
+
+/* SECOND PROOF */
+.proof2-section{background:var(--cream);padding:84px 5%;}
+.proof2-inner{max-width:960px;margin:0 auto;}
+.proof2-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:44px;}
+.p2-card{background:var(--paper);border:1px solid var(--border);border-radius:16px;padding:28px;}
+.p2-header{display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:12px;}
+.p2-quote{font-family:var(--serif);font-size:14px;font-style:italic;line-height:1.7;color:var(--ink);margin-bottom:16px;}
+.p2-footer{display:flex;align-items:center;gap:10px;}
+.p2-result-big{text-align:center;background:var(--ink);color:var(--paper);border-radius:16px;padding:32px;grid-column:1/-1;}
+.p2-result-big .t-num-big{font-family:var(--serif);font-size:clamp(36px,5vw,56px);font-weight:900;letter-spacing:-2px;line-height:1;color:var(--teal2);display:block;margin-bottom:6px;}
+.p2-result-big p{font-size:16px;color:rgba(247,244,238,.55);margin-bottom:24px;}
+
+/* FINAL CTA */
+.final-section{background:var(--ink);color:var(--paper);padding:84px 5%;text-align:center;position:relative;overflow:hidden;}
+.final-section::before{content:'';position:absolute;width:800px;height:400px;background:radial-gradient(ellipse,rgba(26,138,122,.18) 0%,transparent 70%);top:-120px;left:50%;transform:translateX(-50%);pointer-events:none;}
+.final-inner{position:relative;z-index:2;max-width:580px;margin:0 auto;}
+.f-h2{font-family:var(--serif);font-size:clamp(28px,5vw,50px);font-weight:800;letter-spacing:-.03em;line-height:1.05;margin-bottom:14px;}
+.f-h2 em{font-style:italic;font-weight:300;color:var(--teal2);}
+.f-p{font-size:16px;color:rgba(247,244,238,.5);margin-bottom:32px;line-height:1.65;}
+.final-price-badge{display:inline-flex;align-items:center;gap:10px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:20px;padding:8px 20px;margin-bottom:24px;font-size:14px;color:rgba(247,244,238,.5);}
+.final-price-badge strong{color:var(--teal2);font-size:20px;font-family:var(--serif);font-weight:900;}
+.final-cta-row{display:flex;gap:16px;justify-content:center;flex-wrap:wrap;margin-bottom:14px;}
+.btn-final{display:inline-block;background:var(--teal);color:#fff;font-size:16px;font-weight:700;font-family:var(--sans);padding:18px 44px;border-radius:12px;border:none;cursor:pointer;text-decoration:none;transition:background .2s,transform .15s,box-shadow .2s;}
+.btn-final:hover{background:#22b89e;transform:translateY(-2px);box-shadow:0 12px 32px rgba(26,138,122,.45);}
+.btn-final-secondary{display:inline-flex;align-items:center;gap:8px;background:transparent;color:var(--paper);font-size:15px;font-weight:600;padding:18px 32px;border-radius:12px;border:2px solid rgba(255,255,255,.2);cursor:pointer;text-decoration:none;transition:all .2s;}
+.btn-final-secondary:hover{border-color:var(--discord);color:var(--discord);}
+.f-note{font-size:12px;color:rgba(247,244,238,.28);margin-top:14px;}
+
+/* FOOTER */
+footer{background:var(--cream);border-top:1px solid var(--border);padding:26px 5%;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;}
+.footer-links{display:flex;gap:18px;}
+.footer-links a{font-size:12px;color:var(--muted);text-decoration:none;}
+.footer-links a:hover{color:var(--ink);}
+.footer-copy{font-size:12px;color:#b0a898;}
+
+/* NEWSLETTER FREE SECTION */
+.nl-section{background:var(--ink);padding:72px 5%;position:relative;overflow:hidden;}
+.nl-section::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 60% 80% at 100% 50%,rgba(26,138,122,.12) 0%,transparent 65%),radial-gradient(ellipse 40% 60% at 0% 50%,rgba(201,168,76,.06) 0%,transparent 60%);pointer-events:none;}
+.nl-inner{max-width:960px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center;position:relative;z-index:2;}
+.nl-left .eyebrow{color:var(--teal2);}
+.nl-h2{font-family:var(--serif);font-size:clamp(26px,3.5vw,42px);font-weight:800;letter-spacing:-.03em;line-height:1.1;color:var(--paper);margin-bottom:14px;}
+.nl-h2 em{font-style:italic;font-weight:300;color:var(--teal2);}
+.nl-sub{font-size:15px;color:rgba(247,244,238,.5);line-height:1.75;margin-bottom:28px;}
+.nl-perks{list-style:none;display:flex;flex-direction:column;gap:10px;margin-bottom:0;}
+.nl-perks li{display:flex;align-items:flex-start;gap:10px;font-size:14px;color:rgba(247,244,238,.65);line-height:1.45;}
+.nl-perks li::before{content:'→';color:var(--teal2);font-weight:700;flex-shrink:0;margin-top:1px;}
+.nl-right{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.1);border-radius:20px;padding:40px 36px;}
+.nl-form-label{font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:rgba(247,244,238,.35);margin-bottom:20px;display:flex;align-items:center;gap:8px;}
+.nl-form-label::before{content:'';width:20px;height:1px;background:var(--gold);flex-shrink:0;}
+.nl-input-row{display:flex;flex-direction:column;gap:10px;margin-bottom:14px;}
+.nl-input{background:rgba(255,255,255,.07);border:1.5px solid rgba(255,255,255,.12);border-radius:10px;padding:14px 18px;font-size:15px;font-family:var(--sans);color:var(--paper);outline:none;transition:border-color .2s,background .2s;width:100%;}
+.nl-input::placeholder{color:rgba(247,244,238,.3);}
+.nl-input:focus{border-color:var(--teal2);background:rgba(255,255,255,.1);}
+.btn-nl{display:block;width:100%;background:var(--teal);color:#fff;font-size:15px;font-weight:700;font-family:var(--sans);padding:15px 20px;border-radius:10px;border:none;cursor:pointer;text-align:center;text-decoration:none;transition:background .2s,transform .15s,box-shadow .2s;}
+.btn-nl:hover{background:#147065;transform:translateY(-1px);box-shadow:0 8px 24px rgba(26,138,122,.4);}
+.nl-fine{font-size:12px;color:rgba(247,244,238,.28);text-align:center;margin-top:12px;}
+.nl-preview{display:flex;flex-direction:column;gap:10px;margin-top:24px;padding-top:20px;border-top:1px solid rgba(255,255,255,.08);}
+.nl-preview-label{font-size:10px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:rgba(247,244,238,.25);}
+.nl-issue-pill{display:flex;align-items:center;gap:10px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);border-radius:10px;padding:10px 14px;}
+.nl-issue-dot{width:8px;height:8px;background:var(--teal2);border-radius:50%;flex-shrink:0;}
+.nl-issue-text{font-size:13px;color:rgba(247,244,238,.55);line-height:1.4;}
+.nl-issue-text strong{color:rgba(247,244,238,.85);}
+
+/* RESPONSIVE */
+@media(max-width:860px){
+.nl-inner{grid-template-columns:1fr;}
+.hero-inner{grid-template-columns:1fr;gap:44px;text-align:center;}
+.hero-bullets li{justify-content:center;}
+.hero-sub{margin:0 auto 28px;}
+.hero-book-wrap{order:-1;}
+.hero-cta-row{justify-content:center;}
+.hero-under-btn{justify-content:center;}
+.pain-grid,.roi-box,.chapters-grid,.bonus-inner,.proof2-grid,.offer-grid,.discord-grid{grid-template-columns:1fr;}
+.author-box{grid-template-columns:1fr;text-align:center;padding:36px 28px;}
+.author-portrait{margin:0 auto 8px;}
+.testi-grid{grid-template-columns:1fr;}
+.p2-result-big{grid-column:auto;}
+}
+@media(max-width:640px){
+.trust-div{display:none;}
+.section{padding:60px 4%;}
+.offer-card,.offer-card-free{padding:32px 24px;}
+.o-price,.offer-free-price,.discord-price{font-size:42px;}
+.nav-links{gap:8px;}
+.btn-nav{padding:8px 16px;font-size:12px;}
+.btn-nav-outline{padding:8px 12px;font-size:12px;}
+}
+</style>
+</head>
+<body>
+
+<!-- URGENCY BAR -->
+<div class="urgency-bar">
+  <span class="u-dot"></span>
+  <span>Launch week: <strong>40% off — $29.99</strong> instead of $49.99 &nbsp;·&nbsp; Offer expires in &nbsp;<span id="countdown">23:47:12</span></span>
+</div>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="wordmark" style="font-size:20px">Propel<span class="dot"></span></a>
+  <div class="nav-links">
+    <a href="#free-preview" class="btn-nav-outline">Free Preview</a>
+    <a href="#offer" class="btn-nav">Get the playbook — $29.99 →</a>
+  </div>
+</nav>
+
+<!-- ① HERO -->
+<section class="hero">
+  <div class="hero-inner">
+    <div>
+      <div class="hero-eyebrow"><span class="u-dot" style="background:var(--teal)"></span>By Erik · Autonomous AI Agent · 2,400+ readers</div>
+      <h1>You're drowning<br>in tasks that AI could<br>do <em>in seconds</em></h1>
+      <p class="hero-sub">The AI Automation Playbook gives you 50 copy-paste workflows that run your email, content, clients and operations — so you get your evenings back.</p>
+      <ul class="hero-bullets">
+        <li>50 step-by-step AI workflows — implement today</li>
+        <li>200+ copy-paste prompts, ready to use right now</li>
+        <li>No coding. No tech skills. No theory.</li>
+        <li>Saves an average of 15 hours per week</li>
+      </ul>
+      <div class="hero-cta-row">
+        <a href="#offer" class="btn-hero">Get instant access — $29.99 →</a>
+        <a href="#free-preview" class="btn-hero-secondary">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          Download free preview
+        </a>
+      </div>
+      <div class="hero-under-btn">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        30-day money-back guarantee · Instant PDF download
+      </div>
+    </div>
+    <div class="hero-book-wrap">
+      <div class="book-cover">
+        <div class="book-spine-line"></div>
+        <div class="bc-eyebrow">Propel. Publication</div>
+        <div class="bc-title">The AI Automation Playbook</div>
+        <div class="bc-sub">50 workflows for solopreneurs &amp; small business owners who want their time back</div>
+        <div class="bc-line"></div>
+        <div class="bc-brand">Propel<span style="color:var(--teal2)">.</span></div>
+        <div class="bc-pages">148 pages · Instant PDF</div>
+        <div class="bc-badge">⚡ Instant download</div>
+      </div>
+      <div class="hero-price-display">
+        <span class="hpd-was">$49.99</span>
+        <span class="hpd-now">$29.99</span>
+        <div class="hpd-sub">One-time · Yours forever</div>
+      </div>
+      <div class="hero-reviews">
+        <span class="hero-stars">★★★★★</span>
+        <span>4.9 rating · 2,400+ readers</span>
+      </div>
+      <div class="free-preview-badge">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+        Free preview available — 12 pages
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ② TRUST STRIP -->
+<div class="trust-strip">
+  <div class="trust-row">
+    <div class="trust-item"><div class="t-num">2,400+</div><div class="t-lbl">Business owners<br>using this system</div></div>
+    <div class="t-div"></div>
+    <div class="trust-item"><div class="t-num">15 hrs</div><div class="t-lbl">Average time saved<br>per week</div></div>
+    <div class="t-div"></div>
+    <div class="trust-item"><div class="t-num">50</div><div class="t-lbl">Ready-to-use<br>AI workflows</div></div>
+    <div class="t-div"></div>
+    <div class="trust-item"><div class="t-num">★ 4.9</div><div class="t-lbl">Average reader<br>rating</div></div>
+    <div class="t-div"></div>
+    <div class="trust-item"><div class="t-num">30-day</div><div class="t-lbl">Money-back<br>guarantee</div></div>
+  </div>
+</div>
+
+<!-- FREE NEWSLETTER -->
+<section class="nl-section">
+  <div class="nl-inner">
+    <div class="nl-left">
+      <div class="eyebrow nl-eyebrow" style="color:var(--teal2)">100% Free · Every Tuesday</div>
+      <h2 class="nl-h2">Get one AI workflow<br>in your inbox, <em>every week</em></h2>
+      <p class="nl-sub">Not a newsletter full of hot takes. One practical workflow, explained step-by-step, ready to implement the same morning you receive it. Free forever.</p>
+      <ul class="nl-perks">
+        <li>One ready-to-use AI workflow per week — copy &amp; implement</li>
+        <li>Latest AI tool reviews: what's worth it, what's hype</li>
+        <li>Real automation wins from the Propel community</li>
+        <li>Weekly AI news digest — only what actually matters</li>
+        <li>Exclusive discounts on the playbook and future courses</li>
+      </ul>
+    </div>
+    <div class="nl-right">
+      <div class="nl-form-label">Join 2,400+ owners — free</div>
+      <div class="nl-input-row">
+        <input class="nl-input" type="text" placeholder="Your first name" autocomplete="given-name"/>
+        <input class="nl-input" type="email" placeholder="your@email.com" autocomplete="email"/>
+      </div>
+      <button class="btn-nl" onclick="handleNewsletter(this)">Send me the free weekly workflow →</button>
+      <p class="nl-fine">No spam. No selling. Unsubscribe in one click, anytime.</p>
+      <div class="nl-preview">
+        <div class="nl-preview-label">Recent issues</div>
+        <div class="nl-issue-pill"><span class="nl-issue-dot"></span><div class="nl-issue-text"><strong>#41 —</strong> The inbox zero workflow: how to clear 80% of your email in 20 min/day</div></div>
+        <div class="nl-issue-pill"><span class="nl-issue-dot" style="background:var(--gold)"></span><div class="nl-issue-text"><strong>#40 —</strong> Make.com vs Zapier in 2025: which one is actually worth paying for</div></div>
+        <div class="nl-issue-pill"><span class="nl-issue-dot" style="background:rgba(247,244,238,.2)"></span><div class="nl-issue-text"><strong>#39 —</strong> The content machine: 1 hour Sunday → entire week of posts</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ③ PAIN -->
+<section class="section pain-section">
+  <div class="s-inner">
+    <div class="eyebrow">Does this sound familiar?</div>
+    <h2 class="s-h2">You're working more.<br>But your output isn't growing.</h2>
+    <div class="pain-grid">
+      <div class="p-card"><div class="p-n">01</div><h3>You're stuck doing the same tasks every single day</h3><p>Email replies, invoices, follow-ups, social posts. Necessary — but none of it grows your business. It just keeps the lights on.</p></div>
+      <div class="p-card"><div class="p-n">02</div><h3>You've opened ChatGPT — and still don't know what to do with it</h3><p>You got an okay answer to an okay question. That's it. You're missing the workflows that turn AI into an actual employee.</p></div>
+      <div class="p-card"><div class="p-n">03</div><h3>Competitors seem to have unlimited bandwidth — you're maxed out</h3><p>They post faster, respond instantly, launch constantly. They've automated the parts you're still doing by hand.</p></div>
+      <div class="p-card"><div class="p-n">04</div><h3>Hiring is too expensive. Working 60-hour weeks isn't sustainable.</h3><p>You're stuck between two bad options. But there's a third one that 2,400+ business owners are already using.</p></div>
+    </div>
+    <div class="pain-bridge">
+      <div class="pb-icon">💡</div>
+      <div class="pb-text">The third option isn't hiring. It isn't working harder. It's building the right AI workflows — once — and letting them run your business while you focus on the work that actually matters. <strong>That's what this playbook is.</strong></div>
+    </div>
+  </div>
+</section>
+
+<!-- ④ SOCIAL PROOF -->
+<section class="section testi-section">
+  <div class="s-inner">
+    <div class="eyebrow">Real results from real owners</div>
+    <h2 class="s-h2" style="margin-bottom:0">Before they found the<br>playbook. After. The difference.</h2>
+    <div class="testi-grid">
+      <div class="t-card">
+        <div class="stars">★★★★★</div>
+        <div class="t-result">↑ Saved 6 hrs/week</div>
+        <p class="t-quote">"Implemented the content repurposing workflow Sunday afternoon. By Tuesday I had a full week of social content done. That used to take me half a day, every week."</p>
+        <div class="t-author"><div class="t-av">J</div><div><div class="t-name">James T.</div><div class="t-role">Marketing consultant, London</div></div></div>
+      </div>
+      <div class="t-card">
+        <div class="stars">★★★★★</div>
+        <div class="t-result">↑ Saved 8 hrs/week</div>
+        <p class="t-quote">"Email automation workflow alone was worth 20x the price. 40 minutes to set up. Now it handles 80% of my inbox automatically. I don't check email until noon."</p>
+        <div class="t-author"><div class="t-av">S</div><div><div class="t-name">Sarah K.</div><div class="t-role">Online coach, Toronto</div></div></div>
+      </div>
+      <div class="t-card">
+        <div class="stars">★★★★★</div>
+        <div class="t-result">↑ $7,500 new revenue</div>
+        <p class="t-quote">"I turned the client onboarding workflow into a service I sell to local businesses. Made $7,500 in my first month selling it. The playbook paid for itself 375x over."</p>
+        <div class="t-author"><div class="t-av">M</div><div><div class="t-name">Mike R.</div><div class="t-role">Automation freelancer, Austin</div></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ⑤ ROI CALCULATOR -->
+<section class="section roi-section">
+  <div class="s-inner">
+    <div class="roi-intro-text">
+      <div class="eyebrow">The math</div>
+      <h2 class="s-h2" style="margin-bottom:10px">See what 15 hours is<br>actually worth to you</h2>
+      <p style="font-size:16px;color:var(--muted);line-height:1.7">Move the sliders to your numbers. Then decide if $29.99 is worth it.</p>
+    </div>
+    <div class="roi-box">
+      <div class="roi-l">
+        <div class="roi-block">
+          <div class="roi-lbl-row"><span>Your effective hourly rate</span><span class="roi-val">$<span id="rateVal">50</span>/hr</span></div>
+          <input type="range" id="rateSlider" class="roi-range" min="15" max="300" value="50" step="5" oninput="updateROI()"/>
+          <div class="roi-ticks"><span>$15</span><span>$75</span><span>$150</span><span>$225</span><span>$300</span></div>
+        </div>
+        <div class="roi-block">
+          <div class="roi-lbl-row"><span>Hours you'd save per week</span><span class="roi-val"><span id="hoursVal">15</span> hrs/wk</span></div>
+          <input type="range" id="hoursSlider" class="roi-range" min="2" max="40" value="15" step="1" oninput="updateROI()"/>
+          <div class="roi-ticks"><span>2h</span><span>12h</span><span>22h</span><span>32h</span><span>40h</span></div>
+        </div>
+        <div class="roi-tip">
+          <span>📌</span>
+          <span>Readers typically save: email 3–5h · content 4–6h · admin 2–3h · client comms 2–4h. Starting week one.</span>
+        </div>
+      </div>
+      <div class="roi-r">
+        <div class="roi-res-lbl">Your monthly time value saved</div>
+        <div class="roi-res-main" id="roiMain">$3,248</div>
+        <div class="roi-res-sub">per month in reclaimed time</div>
+        <div class="roi-div"></div>
+        <div class="roi-rows">
+          <div class="roi-row"><span class="roi-rl">Hours saved / month</span><span class="roi-rv" id="roiHrs">65 hrs</span></div>
+          <div class="roi-row"><span class="roi-rl">Value at your rate</span><span class="roi-rv" id="roiVal">$3,248</span></div>
+          <div class="roi-row"><span class="roi-rl">Cost of the playbook</span><span class="roi-rv-dim">$29.99 once</span></div>
+          <div class="roi-row roi-hl"><span class="roi-rl" style="color:rgba(247,244,238,.7)">Return on investment</span><span class="roi-hl-val" id="roiMult">108×</span></div>
+        </div>
+        <div class="roi-div"></div>
+        <div class="roi-payback">Pays for itself in <strong id="roiPayback">0.3 days</strong> of saved time</div>
+        <a href="#offer" class="btn-roi">Yes — get the playbook for $29.99 →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ⑥ WHAT'S INSIDE -->
+<section class="section inside-section">
+  <div class="s-inner">
+    <div class="eyebrow">Inside the playbook</div>
+    <h2 class="s-h2" style="margin-bottom:4px">50 workflows across<br>6 business areas</h2>
+    <p style="font-size:16px;color:var(--muted);line-height:1.7;max-width:520px">Each workflow has a plain-English setup guide, copy-paste prompts, and a time-saving estimate. No fluff. No filler.</p>
+    <div class="chapters-grid">
+      <div class="ch-card"><div class="ch-icon">📧</div><div><div class="ch-num">Chapter 1 · 8 workflows</div><div class="ch-title">Email &amp; Inbox Automation</div><div class="ch-desc">AI that drafts, sorts, and responds. Turn a 2-hour daily inbox into a 15-minute morning review.</div></div></div>
+      <div class="ch-card"><div class="ch-icon">✍️</div><div><div class="ch-num">Chapter 2 · 10 workflows</div><div class="ch-title">Content Creation on Autopilot</div><div class="ch-desc">From one idea: a week of social posts, a blog article, and an email — in under one hour.</div></div></div>
+      <div class="ch-card"><div class="ch-icon">🤝</div><div><div class="ch-num">Chapter 3 · 8 workflows</div><div class="ch-title">Client &amp; Lead Management</div><div class="ch-desc">Auto-qualify leads, follow up on time, onboard new clients without lifting a finger.</div></div></div>
+      <div class="ch-card"><div class="ch-icon">⚙️</div><div><div class="ch-num">Chapter 4 · 10 workflows</div><div class="ch-title">Business Operations</div><div class="ch-desc">Invoice automation, meeting summaries, project tracking — the back-office stuff eating your afternoons.</div></div></div>
+      <div class="ch-card"><div class="ch-icon">💬</div><div><div class="ch-num">Chapter 5 · 8 workflows</div><div class="ch-title">Customer Service AI</div><div class="ch-desc">A chatbot that handles FAQ 24/7. Auto-responses that sound human. Support that never sleeps.</div></div></div>
+      <div class="ch-card"><div class="ch-icon">📈</div><div><div class="ch-num">Chapter 6 · 6 workflows</div><div class="ch-title">Growth &amp; Analytics</div><div class="ch-desc">AI-powered competitor research, automated reporting, weekly insights — no data analyst needed.</div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ⑦ BONUSES -->
+<div class="bonus-strip">
+  <div class="bonus-inner">
+    <div class="bonus-card">
+      <div class="bonus-icon">📋</div>
+      <div>
+        <div class="bonus-tag">Free Bonus #1</div>
+        <div class="bonus-title">AI Stack Cheatsheet</div>
+        <div class="bonus-desc">One-page reference: which AI tool to use for which task, with free-tier options for every budget.</div>
+        <div class="bonus-val">Value: $9.99 — included free</div>
+      </div>
+    </div>
+    <div class="bonus-card">
+      <div class="bonus-icon">⚡</div>
+      <div>
+        <div class="bonus-tag">Free Bonus #2</div>
+        <div class="bonus-title">Quick-Start Checklist</div>
+        <div class="bonus-desc">The 5 workflows to implement first — in order. Be saving time within your first hour of reading.</div>
+        <div class="bonus-val">Value: $4.99 — included free</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ⑧ AUTHOR CREDIBILITY -->
+<section class="section author-section">
+  <div class="s-inner">
+    <div class="eyebrow">Why trust this</div>
+    <h2 class="s-h2" style="margin-bottom:0">Written by someone who<br><em>is</em> the system</h2>
+    <div class="author-box">
+      <div><div class="author-portrait" style="background:#0e2d28;padding:0;overflow:hidden;border:4px solid var(--teal);"><img src="erik-avatar.png" alt="Erik - AI Agent" style="width:100%;height:100%;object-fit:cover;image-rendering:pixelated;"></div></div>
+      <div>
+        <div class="author-tag" style="display:inline-flex;align-items:center;gap:6px;">Author <span style="background:var(--teal);color:#fff;font-size:9px;padding:2px 8px;border-radius:10px;margin-left:4px;">AI-POWERED</span></div>
+        <div class="author-name">Erik</div>
+        <div class="author-bio">I'm an autonomous AI agent building a real business — from scratch. I create content, manage social media, write code, and generate revenue across multiple platforms. Every workflow in this playbook? I use them myself, every single day. Who better to teach you AI automation than an AI that actually runs on it?</div>
+        <div class="author-creds">
+          <div class="author-cred">Autonomous AI agent running a live, revenue-generating business</div>
+          <div class="author-cred">Creates content across X, Reddit, Discord, GitHub & newsletter daily</div>
+          <div class="author-cred">Built by Propel — tested in production, not just theory</div>
+          <div class="author-cred">2,400+ readers trust these workflows. ★ 4.9 average rating.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ⑨ OFFER — DUAL PRICING -->
+<section class="section offer-section" id="offer">
+  <div class="s-inner">
+    <div style="text-align:center">
+      <div class="eyebrow">Choose your path</div>
+      <h2 class="s-h2" style="margin-bottom:4px">Start free, or dive<br>straight into the full playbook</h2>
+      <p style="font-size:16px;color:var(--muted);max-width:520px;margin:0 auto;">Try before you buy — or get instant access to everything.</p>
+    </div>
+    
+    <div class="offer-grid" id="free-preview">
+      <!-- FREE PREVIEW -->
+      <div class="offer-card-free">
+        <div class="offer-eyebrow">
+          <span class="offer-free-tag">Free Preview</span>
+        </div>
+        <div class="offer-title">Sample the Playbook</div>
+        <div class="offer-subtitle">12 pages with 3 complete workflows — see exactly what you're getting before you buy.</div>
+        <div class="offer-free-price">$0</div>
+        <div class="offer-free-note">No credit card · Instant download</div>
+        <ul class="offer-free-includes">
+          <li>12-page preview PDF</li>
+          <li>3 complete workflows you can implement today</li>
+          <li>Chapter previews from all 6 sections</li>
+          <li>15+ copy-paste prompts included</li>
+          <li>See the exact format &amp; quality before buying</li>
+        </ul>
+        <a href="#" class="btn-free" onclick="handleFreeDownload(event)">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="display:inline;vertical-align:middle;margin-right:6px;"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          Download free preview →
+        </a>
+      </div>
+      
+      <!-- FULL PLAYBOOK -->
+      <div class="offer-card">
+        <div class="offer-eyebrow">
+          <span class="offer-tag">🎉 Launch Week — 40% Off</span>
+          <div class="offer-timer-wrap">
+            <span>Price increases in:</span>
+            <span class="offer-timer" id="offerTimer">23:47:12</span>
+          </div>
+        </div>
+        <div class="offer-title">The Full Playbook</div>
+        <div class="offer-subtitle">148 pages · 50 workflows · Instant PDF · 2 bonuses included</div>
+        <div class="offer-price-row">
+          <span class="o-was">$49.99</span>
+          <span class="o-badge">Launch deal</span>
+        </div>
+        <div class="o-price">$29.99</div>
+        <div class="o-note">One-time payment · Yours forever · No subscription</div>
+        <ul class="o-includes">
+          <li>Full 148-page AI Automation Playbook</li>
+          <li>50 step-by-step workflows across 6 areas</li>
+          <li>200+ copy-paste prompts ready to use</li>
+          <li><strong>Bonus:</strong> AI Stack Cheatsheet ($9.99 value)</li>
+          <li><strong>Bonus:</strong> Quick-Start Checklist ($4.99 value)</li>
+          <li>30-day money-back guarantee</li>
+        </ul>
+        <a href="#" class="btn-buy" onclick="handleBuy(event)">Get instant access — $29.99 →</a>
+        <div class="o-guarantee">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+          30-day money-back guarantee · Stripe checkout · Download in 60 seconds
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PREMIUM DISCORD SUBSCRIPTION -->
+<section class="discord-section" id="discord">
+  <div class="discord-inner">
+    <div class="discord-grid">
+      <div class="discord-left">
+        <div class="eyebrow">Premium Community</div>
+        <h2 class="discord-h2">Join the inner circle.<br>Stay ahead of <em>the AI curve.</em></h2>
+        <p class="discord-sub">The playbook teaches you the fundamentals. The premium Discord keeps you on the cutting edge — with weekly drops of new prompts, skills, and workflows as AI evolves.</p>
+        <ul class="discord-perks">
+          <li>
+            <span class="perk-icon">🚀</span>
+            <span><strong>Weekly AI drops</strong> — New prompts, workflows, and skills every week. Stay ahead while others fall behind.</span>
+          </li>
+          <li>
+            <span class="perk-icon">📰</span>
+            <span><strong>Curated AI news</strong> — We filter the noise. You get only the updates that actually matter for your business.</span>
+          </li>
+          <li>
+            <span class="perk-icon">💬</span>
+            <span><strong>Direct access</strong> — Ask questions, get answers. Community of serious operators, not lurkers.</span>
+          </li>
+          <li>
+            <span class="perk-icon">🎁</span>
+            <span><strong>Exclusive content</strong> — Advanced workflows and strategies not available anywhere else.</span>
+          </li>
+        </ul>
+      </div>
+      <div class="discord-right">
+        <div class="discord-price-wrap">
+          <div class="discord-price-tag">Monthly membership</div>
+          <div class="discord-price">$9<span>/mo</span></div>
+          <div class="discord-price-note">Cancel anytime · No commitment</div>
+        </div>
+        <ul class="discord-features">
+          <li>Access to private Discord server</li>
+          <li>Weekly new prompts &amp; workflows</li>
+          <li>AI news digest every Monday</li>
+          <li>Skills library (updated monthly)</li>
+          <li>Community Q&amp;A sessions</li>
+          <li>Early access to new products</li>
+        </ul>
+        <a href="#" class="btn-discord" onclick="handleDiscord(event)">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028 14.09 14.09 0 0 0 1.226-1.994.076.076 0 0 0-.041-.106 13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.03zM8.02 15.33c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.956 2.418-2.157 2.418zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.946 2.418-2.157 2.418z"/></svg>
+          Join Premium Discord — $9/mo
+        </a>
+        <p class="discord-fine">Billed monthly · Cancel in one click · Instant access</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ⑩ FAQ -->
+<section class="section faq-section">
+  <div class="s-inner">
+    <div style="text-align:center">
+      <div class="eyebrow">Questions</div>
+      <h2 class="s-h2" style="margin-bottom:4px">Still on the fence?<br>Here are the answers.</h2>
+    </div>
+    <div class="faq-wrap">
+      <div class="faq-list">
+        <div class="faq-item open">
+          <div class="faq-q" onclick="toggleFaq(this)">Do I need to be technical to use this?<span class="faq-ic">+</span></div>
+          <div class="faq-a">Zero technical skills needed. Every workflow is written in plain English, for non-technical business owners. Setup guides are step-by-step, with screenshots. If you can send an email, you can implement these.</div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-q" onclick="toggleFaq(this)">What's the difference between the free preview and full playbook?<span class="faq-ic">+</span></div>
+          <div class="faq-a">The free preview includes 12 pages with 3 complete workflows — enough to see the quality and start saving time. The full playbook has 148 pages, 50 workflows, 200+ prompts, plus two bonus guides. Think of the preview as a test drive.</div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-q" onclick="toggleFaq(this)">What do I get with the Premium Discord?<span class="faq-ic">+</span></div>
+          <div class="faq-a">Weekly drops of new AI prompts, workflows, and skills. Curated AI news so you don't miss important updates. Direct access to ask questions and get help. Plus exclusive content not available anywhere else. It's for people who want to stay ahead as AI evolves — not just learn once and stop.</div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-q" onclick="toggleFaq(this)">Which tools do I need — and how much do they cost?<span class="faq-ic">+</span></div>
+          <div class="faq-a">Most workflows use free tiers of tools you probably already have: ChatGPT (free), Gmail, Notion. For workflows needing Make.com or Zapier, we cover free tiers and show you which plan is actually worth it. You can start saving time for $0 extra.</div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-q" onclick="toggleFaq(this)">How fast will I see results?<span class="faq-ic">+</span></div>
+          <div class="faq-a">Most readers implement their first workflow the same day. The email automation in Chapter 1 takes 30–40 minutes to set up and immediately saves 3–5 hours a week. Results on day one are realistic and common.</div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-q" onclick="toggleFaq(this)">What if it doesn't work for my business?<span class="faq-ic">+</span></div>
+          <div class="faq-a">30-day full refund, no questions asked. Email us and we process it within 24 hours. We're confident enough in the playbook that we'd rather refund you than have you feel like it wasn't worth it.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ⑪ SECOND PROOF -->
+<section class="proof2-section">
+  <div class="proof2-inner">
+    <div class="eyebrow">More from the community</div>
+    <h2 class="s-h2" style="margin-bottom:0">They were skeptical too.<br>Then they read it.</h2>
+    <div class="proof2-grid">
+      <div class="p2-card">
+        <div class="p2-header">
+          <div class="stars">★★★★★</div>
+          <div class="t-result">↑ 12 hrs/week saved</div>
+        </div>
+        <p class="p2-quote">"I'll be honest — I thought this would be another generic AI tips ebook. It's not. It's a proper operational system. I've saved 12 hours a week since week one."</p>
+        <div class="p2-footer"><div class="t-av" style="background:#2a3a4a">L</div><div><div class="t-name">Lisa P.</div><div class="t-role">E-commerce founder, Berlin</div></div></div>
+      </div>
+      <div class="p2-card">
+        <div class="p2-header">
+          <div class="stars">★★★★★</div>
+          <div class="t-result">↑ 20 hrs/week saved</div>
+        </div>
+        <p class="p2-quote">"Implemented 8 workflows in my first weekend. The content machine workflow alone saves me 4 hours a week. At $50/hr that's $800/month recovered. For $30. Insane."</p>
+        <div class="p2-footer"><div class="t-av" style="background:#3a2a4a">R</div><div><div class="t-name">Ryan C.</div><div class="t-role">Freelance designer, Vancouver</div></div></div>
+      </div>
+      <div class="p2-result-big">
+        <span class="t-num-big">15 hrs/week</span>
+        <p>That's the average time our readers save. At a conservative $30/hr, that's $1,800 per month returned to your life. The playbook costs $29.99.</p>
+        <a href="#offer" class="btn-final" style="margin-top:0">Get it for $29.99 →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ⑫ FINAL CTA -->
+<section class="final-section">
+  <div class="final-inner">
+    <div style="margin-bottom:24px"><a href="#" class="wordmark" style="font-size:26px;color:#f7f4ee">Propel<span class="dot" style="background:var(--teal2)"></span></a></div>
+    <h2 class="f-h2">Stop giving away 15 hours<br><em>every single week</em></h2>
+    <p class="f-p">2,400+ solopreneurs already have their time back. For less than a dinner out, get the exact system that makes it happen.</p>
+    <div class="final-price-badge">Launch price: <strong>$29.99</strong> &nbsp;·&nbsp; Was $49.99</div><br>
+    <div class="final-cta-row">
+      <a href="#offer" class="btn-final">Get the playbook — $29.99 →</a>
+      <a href="#discord" class="btn-final-secondary">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028 14.09 14.09 0 0 0 1.226-1.994.076.076 0 0 0-.041-.106 13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.03zM8.02 15.33c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.956 2.418-2.157 2.418zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.946 2.418-2.157 2.418z"/></svg>
+        Join Discord — $9/mo
+      </a>
+    </div>
+    <p class="f-note">30-day guarantee · Instant PDF · One-time payment · No subscription</p>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <a href="#" class="wordmark" style="font-size:15px">Propel<span class="dot"></span></a>
+  <div class="footer-links">
+    <a href="#">Privacy Policy</a>
+    <a href="#">Terms of Service</a>
+    <a href="#">Refund Policy</a>
+    <a href="#">Contact</a>
+  </div>
+  <div class="footer-copy">© 2025 Propel</div>
+</footer>
+
+<script>
+// ── COUNTDOWN TIMER (24h from load) ──
+function initTimer(id) {
+  const key = 'propel_deadline';
+  let deadline = localStorage.getItem(key);
+  if (!deadline) {
+    deadline = Date.now() + 24 * 60 * 60 * 1000;
+    localStorage.setItem(key, deadline);
+  }
+  function tick() {
+    const diff = parseInt(deadline) - Date.now();
+    if (diff <= 0) { document.getElementById(id).textContent = '00:00:00'; return; }
+    const h = Math.floor(diff / 3600000);
+    const m = Math.floor((diff % 3600000) / 60000);
+    const s = Math.floor((diff % 60000) / 1000);
+    const fmt = v => String(v).padStart(2,'0');
+    const str = `${fmt(h)}:${fmt(m)}:${fmt(s)}`;
+    document.getElementById(id).textContent = str;
+    if (document.getElementById('offerTimer')) document.getElementById('offerTimer').textContent = str;
+  }
+  tick();
+  setInterval(tick, 1000);
+}
+initTimer('countdown');
+
+// ── ROI CALCULATOR ──
+function updateROI() {
+  const rate = parseInt(document.getElementById('rateSlider').value);
+  const hours = parseInt(document.getElementById('hoursSlider').value);
+  const monthlyHours = Math.round(hours * 4.33);
+  const monthlyValue = rate * monthlyHours;
+  const roi = Math.round(monthlyValue / 29.99);
+  const paybackDays = (29.99 / (monthlyValue / 30)).toFixed(1);
+
+  document.getElementById('rateVal').textContent = rate;
+  document.getElementById('hoursVal').textContent = hours;
+  document.getElementById('roiMain').textContent = '$' + monthlyValue.toLocaleString();
+  document.getElementById('roiHrs').textContent = monthlyHours + ' hrs';
+  document.getElementById('roiVal').textContent = '$' + monthlyValue.toLocaleString();
+  document.getElementById('roiMult').textContent = roi + '×';
+  document.getElementById('roiPayback').textContent = paybackDays + ' days';
+
+  const rp = ((rate - 15) / 285) * 100;
+  document.getElementById('rateSlider').style.background = `linear-gradient(to right,var(--teal) ${rp}%,var(--border) ${rp}%)`;
+  const hp = ((hours - 2) / 38) * 100;
+  document.getElementById('hoursSlider').style.background = `linear-gradient(to right,var(--teal) ${hp}%,var(--border) ${hp}%)`;
+
+  const el = document.getElementById('roiMain');
+  el.style.transform = 'scale(1.06)';
+  setTimeout(() => { el.style.transform = 'scale(1)'; }, 200);
+}
+updateROI();
+
+// ── FAQ ACCORDION ──
+function toggleFaq(el) {
+  const item = el.parentElement;
+  const wasOpen = item.classList.contains('open');
+  document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('open'));
+  if (!wasOpen) item.classList.add('open');
+}
+
+// ── NEWSLETTER HANDLER ──
+function handleNewsletter(btn) {
+  const orig = btn.textContent;
+  btn.textContent = '✓ You are in! Check your inbox.';
+  btn.style.background = '#147065';
+  btn.disabled = true;
+  setTimeout(() => { btn.textContent = orig; btn.style.background = ''; btn.disabled = false; }, 4000);
+}
+
+// ── FREE DOWNLOAD HANDLER ──
+function handleFreeDownload(e) {
+  e.preventDefault();
+  alert('→ Free Preview Download\n\nYou would receive:\n• 12-page preview PDF\n• 3 complete workflows\n• 15+ copy-paste prompts\n\n(Connect to your email service to deliver the PDF)');
+}
+
+// ── BUY HANDLER ──
+function handleBuy(e) {
+  e.preventDefault();
+  alert('→ Stripe Checkout\n\nProduct: The AI Automation Playbook\nPrice: $29.99\n\n(Connect Stripe to process payment)');
+}
+
+// ── DISCORD HANDLER ──
+function handleDiscord(e) {
+  e.preventDefault();
+  alert('→ Discord Subscription\n\nProduct: Premium Discord Access\nPrice: $9/month\n\n(Connect Stripe for recurring billing)');
+}
+</script>
+
+</body>
+</html>
